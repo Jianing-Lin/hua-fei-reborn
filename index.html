@@ -65,6 +65,17 @@ button:focus-visible{outline:2px solid #e9d2ad;outline-offset:4px}
 .soundtrack-panel p{font:13px/1.4 Georgia,serif;margin:0 0 9px}
 .soundtrack-panel iframe{display:block;width:100%;aspect-ratio:16 / 9;height:auto;min-height:190px;border:0;border-radius:8px}
 .soundtrack-panel small{display:block;font:11px/1.35 Georgia,serif;margin-top:8px;color:#c3ab88}
+
+/* One-click in-page presentation with long soundtrack */
+.start-prompt{position:absolute;z-index:24;left:50%;bottom:96px;transform:translateX(-50%);width:max-content;max-width:92vw;text-align:center;pointer-events:auto}
+.start-with-music{border:1px solid #c4a075b8;border-radius:30px;padding:11px 21px;background:#130d0bdc;color:#f1d8ad;font:14px Georgia,serif;letter-spacing:.025em;cursor:pointer;box-shadow:0 5px 20px #0008}
+.start-with-music:hover,.start-with-music:focus-visible{background:#3b281b;outline:2px solid #cfac7f;outline-offset:2px}
+.start-prompt small{display:block;color:#e7cba4;margin-top:8px;font:11px Georgia,serif;text-shadow:0 2px 5px #000}
+.soundtrack-panel{right:16px;bottom:64px;width:min(320px,calc(100vw - 32px))}
+.soundtrack-panel iframe{min-height:160px}
+.soundtrack-panel .soundtrack-actions{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.soundtrack-stop{border:1px solid #9374519e;border-radius:14px;background:transparent;color:#e8d3ae;padding:5px 10px;cursor:pointer;font:12px Georgia,serif}
+@media(max-width:750px){.start-prompt{bottom:65px}.soundtrack-panel{bottom:56px}}
 </style></head><body>
 <main class="cinema" id="cinema" aria-label="The Child She Saved, an illustrated film story">
   <button id="prevButton" class="side-btn side-btn--left" aria-label="Previous scene" title="Previous"><svg viewBox="0 0 28 42" fill="none" stroke="currentColor" aria-hidden="true"><path d="M21 3 6 21 21 39"/></svg></button>
@@ -81,13 +92,14 @@ button:focus-visible{outline:2px solid #e9d2ad;outline-offset:4px}
     <div class="reel-glow" aria-hidden="true"></div>
   </div>
   <button id="nextButton" class="side-btn side-btn--right" aria-label="Next scene" title="Next"><svg viewBox="0 0 28 42" fill="none" stroke="currentColor" aria-hidden="true"><path d="M7 3 22 21 7 39"/></svg></button>
+  <div class="start-prompt" id="startPrompt"><button type="button" class="start-with-music" id="startWithMusic">▶ 开始放映 · 播放《甄嬛传》配乐</button><small>40分钟纯音乐 · 在本页播放 · 需要联网</small></div>
   <div class="controls"><button id="soundtrackButton" class="control soundtrack-trigger" aria-label="Open original soundtrack" aria-expanded="false" aria-controls="soundtrackPanel" title="甄嬛传 · 40分钟纯音乐">♫</button><button id="playButton" class="control" aria-label="Play film" aria-pressed="false" title="Play"></button><button id="captionButton" class="control control--cc" aria-label="Hide English subtitles" aria-pressed="true" title="Hide English subtitles">CC</button></div>
   <div id="status" role="status" aria-live="polite" class="sr-only"></div>
-</main><aside id="soundtrackPanel" class="soundtrack-panel" aria-label="甄嬛传 · 40分钟纯音乐">
-<p>甄嬛传 · 40分钟纯音乐合集</p>
-<iframe id="soundtrackEmbed" title="甄嬛传 · 40分钟纯音乐合集" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen src="https://player.bilibili.com/player.html?bvid=BV1dq4y1q7J5&autoplay=0&danmaku=0"></iframe>
-<small>点击播放器 ▶ 开始播放；这是一段约40分钟的连续配乐合集，不会循环短片段。播放后可以关闭面板继续翻页。<a style="color:#edc995" href="https://www.bilibili.com/video/BV1dq4y1q7J5/" target="_blank" rel="noopener noreferrer">若播放器无声，在哔哩哔哩打开</a>。</small>
-</aside>><script>window.__SCENES=[{"src":"images/frame_01.webp","caption":"“Huan Yi incense was no gift. He never wanted you to have a child.”","alt":"Two women face one another in a bare, sunlit palace chamber."},{"src":"images/frame_02.webp","caption":"She could not bear the truth.","alt":"A woman leans in anguish against the wall."},{"src":"images/frame_03.webp","caption":"Then she woke up—years earlier, in the prince’s residence.","alt":"Hua Fei wakes in her richly decorated bed."},{"src":"images/frame_04.webp","caption":"She was still pregnant.","alt":"Hua Fei realizes she is still carrying her child beside her maid."},{"src":"images/frame_05.webp","caption":"Duan Fei arrived with the medicine.","alt":"Duan Fei carries the medicine through a palace colonnade."},{"src":"images/frame_06.webp","caption":"The same bowl had cost her child in her last life.","alt":"Hua Fei and Duan Fei meet at a table with a golden medicine bowl."},{"src":"images/frame_07.webp","caption":"“I know you had no choice.”","alt":"Duan Fei raises the medicine bowl as Hua Fei listens."},{"src":"images/frame_08.webp","caption":"“I never wanted to hurt you. We’ll keep this secret.”","alt":"The two women speak privately across a table in a palace room."},{"src":"images/frame_09.webp","caption":"The Emperor had ordered it, fearing the Nian family.","alt":"The emperor hands Duan Fei a golden covered medicine bowl."},{"src":"images/frame_10.webp","caption":"After Duan Fei left, she poured the medicine into a flowerpot.","alt":"A hand pours the medicine into a blue and white flowerpot."},{"src":"images/frame_11.webp","caption":"By morning, the flowers had withered.","alt":"The same flowerpot stands in the courtyard with its plant withered."},{"src":"images/frame_12.webp","caption":"But her child was safe.","alt":"A palace physician checks Hua Fei, who rests in bed."},{"src":"images/frame_13.webp","caption":"Then came the day of birth.","alt":"Hua Fei is helped through childbirth by her attendants."},{"src":"images/frame_14.webp","caption":"This time, she held her child.","alt":"Hua Fei tenderly holds her sleeping newborn child."}];</script><script>
+</main><aside id="soundtrackPanel" class="soundtrack-panel" aria-label="甄嬛传 40分钟纯音乐">
+<div class="soundtrack-actions"><p>甄嬛传 · 长版纯音乐</p><button type="button" class="soundtrack-stop" id="soundtrackStop">■ 停止音乐</button></div>
+<iframe id="soundtrackEmbed" title="甄嬛传 40分钟纯音乐播放器" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen src="about:blank"></iframe>
+<small>音乐播放器已经直接放在本网页内。如果浏览器阻止自动播放声音，请点上方播放器里的 ▶ 一次即可。不循环短片段。</small>
+</aside><script>window.__SCENES=[{"src":"images/frame_01.webp","caption":"“Huan Yi incense was no gift. He never wanted you to have a child.”","alt":"Two women face one another in a bare, sunlit palace chamber."},{"src":"images/frame_02.webp","caption":"She could not bear the truth.","alt":"A woman leans in anguish against the wall."},{"src":"images/frame_03.webp","caption":"Then she woke up—years earlier, in the prince’s residence.","alt":"Hua Fei wakes in her richly decorated bed."},{"src":"images/frame_04.webp","caption":"She was still pregnant.","alt":"Hua Fei realizes she is still carrying her child beside her maid."},{"src":"images/frame_05.webp","caption":"Duan Fei arrived with the medicine.","alt":"Duan Fei carries the medicine through a palace colonnade."},{"src":"images/frame_06.webp","caption":"The same bowl had cost her child in her last life.","alt":"Hua Fei and Duan Fei meet at a table with a golden medicine bowl."},{"src":"images/frame_07.webp","caption":"“I know you had no choice.”","alt":"Duan Fei raises the medicine bowl as Hua Fei listens."},{"src":"images/frame_08.webp","caption":"“I never wanted to hurt you. We’ll keep this secret.”","alt":"The two women speak privately across a table in a palace room."},{"src":"images/frame_09.webp","caption":"The Emperor had ordered it, fearing the Nian family.","alt":"The emperor hands Duan Fei a golden covered medicine bowl."},{"src":"images/frame_10.webp","caption":"After Duan Fei left, she poured the medicine into a flowerpot.","alt":"A hand pours the medicine into a blue and white flowerpot."},{"src":"images/frame_11.webp","caption":"By morning, the flowers had withered.","alt":"The same flowerpot stands in the courtyard with its plant withered."},{"src":"images/frame_12.webp","caption":"But her child was safe.","alt":"A palace physician checks Hua Fei, who rests in bed."},{"src":"images/frame_13.webp","caption":"Then came the day of birth.","alt":"Hua Fei is helped through childbirth by her attendants."},{"src":"images/frame_14.webp","caption":"This time, she held her child.","alt":"Hua Fei tenderly holds her sleeping newborn child."}];</script><script>
 (()=>{
 'use strict';
 const scenes=window.__SCENES;
@@ -228,15 +240,40 @@ gate.addEventListener('pointerup',e=>{
 });
 gate.addEventListener('pointercancel',()=>{downX=null;downY=null;});
 
-// Open/close the official streaming soundtrack without republishing recordings.
+// Play the long instrumental performance inside this page after one user gesture.
 const soundtrackButton=document.getElementById('soundtrackButton');
 const soundtrackPanel=document.getElementById('soundtrackPanel');
-soundtrackButton.addEventListener('click',()=>{
- const open=soundtrackPanel.classList.toggle('is-open');
- soundtrackButton.setAttribute('aria-expanded',String(open));
- soundtrackButton.setAttribute('aria-label',open?'Close original soundtrack':'Open original soundtrack');
- soundtrackButton.title=open?'Close soundtrack':'甄嬛传 · 40分钟纯音乐';
+const soundtrackEmbed=document.getElementById('soundtrackEmbed');
+const soundtrackStop=document.getElementById('soundtrackStop');
+const startPrompt=document.getElementById('startPrompt');
+const startWithMusic=document.getElementById('startWithMusic');
+const soundtrackSrc='https://player.bilibili.com/player.html?bvid=BV1dq4y1q7J5&autoplay=1&danmaku=0';
+let soundtrackStarted=false;
+function soundtrackStart(){
+ if(!soundtrackStarted){
+  soundtrackEmbed.src=soundtrackSrc;
+  soundtrackStarted=true;
+ }
+ soundtrackPanel.classList.add('is-open');
+ soundtrackButton.setAttribute('aria-expanded','true');
+ soundtrackButton.title='暂停或收起配乐';
+ startPrompt.style.display='none';
+}
+function soundtrackEnd(){
+ soundtrackEmbed.src='about:blank';
+ soundtrackStarted=false;
+ soundtrackPanel.classList.remove('is-open');
+ soundtrackButton.setAttribute('aria-expanded','false');
+ soundtrackButton.title='开启配乐';
+}
+startWithMusic.addEventListener('click',()=>{
+ soundtrackStart();
+ if(!playing)play.click();
 });
+soundtrackButton.addEventListener('click',()=>{
+ if(soundtrackStarted){soundtrackEnd();}else{soundtrackStart();}
+});
+soundtrackStop.addEventListener('click',soundtrackEnd);
 imgs[0].src=scenes[0].src;imgs[0].alt=scenes[0].alt;
 panes[0].classList.add('is-shown','is-current');
 announce();paintPlay();preloadAround();
