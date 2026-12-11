@@ -1,0 +1,224 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#100b09"><meta name="description" content="Hua Fei Reborn — a cinematic visual story."><title>Hua Fei Reborn · A Visual Story</title><style>
+:root{--coal:#100b09;--umber:#2b1a13;--brass:#9c7850;--caption:#e8d3ae;--light:#ddbd8e;--film-duration:800ms}
+*{box-sizing:border-box}
+html,body{height:100%;overflow:hidden;margin:0}
+body{background:var(--coal);color:var(--caption);font-family:Georgia,"Baskerville",serif;-webkit-font-smoothing:antialiased}
+button{font:inherit}
+button:focus-visible{outline:2px solid #e9d2ad;outline-offset:4px}
+.cinema{height:100svh;min-height:320px;position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#39251a 0%,#1b120d 53%,#0c0807 100%)}
+.cinema::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.17;background:repeating-linear-gradient(110deg,#b48c5c14 0px,#b48c5c14 1px,transparent 1px,transparent 24px)}
+.cinema::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 10vmax #0806059c;z-index:4}
+.projector{width:min(97vw,calc((100svh - 150px)*16 / 9),1800px);max-width:100%;display:flex;flex-direction:column;position:relative;filter:drop-shadow(0 12px 35px #000b);z-index:2}
+.reel-edge{position:relative;height:24px;flex:none;border-top:1px solid #725035;border-bottom:1px solid #6b4c31;background:
+  radial-gradient(ellipse 11px 6px at 16px 50%,#0e0908 60%,transparent 64%) left center/43px 24px repeat-x,
+  linear-gradient(180deg,#4e3526 0%,#2b1d15 35%,#3b291d 65%,#271a13 100%)}
+.reel-edge--bottom{transform:scaleY(-1)}
+.reel-edge::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#120e0a9c,transparent 10%,transparent 90%,#120e0ac7);pointer-events:none}
+.gate-wrap{position:relative;padding:5px 7px;background:linear-gradient(90deg,#100b09,#695038 2%,#21160f 3%,#21160f 97%,#695038 98%,#100b09);border-left:1px solid #74563888;border-right:1px solid #74563888}
+.film-gate{position:relative;aspect-ratio:16 / 9;overflow:hidden;background:#070605;isolation:isolate;cursor:grab;touch-action:none;user-select:none}
+.film-gate:active{cursor:grabbing}
+.photo-layer{position:absolute;inset:0;overflow:hidden;visibility:hidden;transform:translate3d(0,0,0);will-change:transform;backface-visibility:hidden}
+.photo-layer.is-shown{visibility:visible}
+.photo-layer img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;user-select:none;image-rendering:auto}
+.photo-layer.is-current img{animation:slow-breath 14s ease-out both}
+@keyframes slow-breath{from{transform:scale(1.004)}to{transform:scale(1.036)}}
+.gate-vignette{position:absolute;inset:0;pointer-events:none;z-index:5;background:radial-gradient(ellipse at center,transparent 64%,#100b0935 99%);box-shadow:inset 0 0 34px #07040349,inset 0 0 0 1px #bd95624d}
+.grain{position:absolute;inset:-12%;pointer-events:none;z-index:6;opacity:.12;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.62' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.6'/%3E%3C/svg%3E");animation:grain-shift .9s steps(4) infinite}
+@keyframes grain-shift{0%{transform:translate(0,0)}25%{transform:translate(1%,-1%)}50%{transform:translate(-1%,1%)}75%{transform:translate(1%,1%)}100%{transform:translate(0,0)}}
+.splice{position:absolute;z-index:8;inset:-120% 0 auto;height:50%;opacity:0;pointer-events:none;background:linear-gradient(180deg,transparent,#f5ce8a23 48%,#ffe9c05c 50%,#f5ce8a1c 52%,transparent)}
+.film-gate.is-rolling .splice{animation:film-splice var(--film-duration) ease-in both}
+@keyframes film-splice{0%{transform:translateY(0);opacity:0}30%{opacity:.75}75%{opacity:.65}100%{transform:translateY(480%);opacity:0}}
+.film-gate.is-rolling .grain{opacity:.22}
+.film-gate.is-rolling{animation:projector-jump var(--film-duration) steps(3)}
+@keyframes projector-jump{0%,100%{filter:none}22%{filter:brightness(.95)}48%{filter:brightness(1.08)}68%{filter:brightness(.98)}}
+.subtitle-space{height:58px;display:grid;place-items:center;padding:6px 32px 3px;background:linear-gradient(180deg,#0e0a08 0%,#140e0a 80%,#0e0a08 100%);position:relative;overflow:hidden}
+.subtitle-space::before{content:"";height:1px;position:absolute;top:0;left:0;right:0;background:linear-gradient(90deg,transparent,#765c3d77 22%,#765c3d77 78%,transparent)}
+.subtitle{margin:0;text-align:center;font-size:clamp(13px,1.35vw,20px);font-style:italic;letter-spacing:.01em;line-height:1.45;color:#e4d5be;text-shadow:0 1px 5px #0009;max-width:950px;opacity:1;transform:translateY(0);transition:opacity .4s,transform .5s}
+.subtitle.is-quiet{opacity:0;transform:translateY(6px)}
+.cinema.no-captions .subtitle{opacity:0!important}
+.reel-glow{position:absolute;inset:-20px -10px;pointer-events:none;border:1px solid #96714912;box-shadow:0 0 25px #ad7b3a10;z-index:-1}
+.side-btn{position:absolute;top:48%;transform:translateY(-50%);z-index:20;width:clamp(42px,5vw,72px);height:clamp(66px,9vw,120px);border:0;background:transparent;color:#e7d6b4;opacity:.30;cursor:pointer;display:grid;place-items:center;transition:opacity .25s,background .25s}
+.side-btn:hover{opacity:.95;background:#0b090754}
+.side-btn svg{width:26px;height:42px;stroke-width:1.25;filter:drop-shadow(0 1px 4px #000b)}
+.side-btn--left{left:max(0px,calc((100vw - min(97vw, (100svh - 150px)*16 / 9, 1800px))/2 - 61px))}
+.side-btn--right{right:max(0px,calc((100vw - min(97vw, (100svh - 150px)*16 / 9, 1800px))/2 - 61px))}
+.side-btn:disabled{opacity:.06;cursor:default}
+.controls{position:absolute;right:max(18px,calc((100vw - min(97vw, (100svh - 150px)*16 / 9, 1800px))/2));bottom:max(14px, env(safe-area-inset-bottom));z-index:21;display:flex;align-items:center;gap:14px;opacity:.48;transition:opacity .3s}
+.controls:hover,.controls:focus-within{opacity:1}
+.control{height:35px;min-width:35px;display:grid;place-items:center;border:1px solid #ac8b664a;background:#0b090744;color:#dcc7a7;border-radius:50%;padding:0;cursor:pointer;transition:background .25s,border-color .25s,transform .25s}
+.control:hover{background:#634a305e;border-color:#cbb08e9f;transform:translateY(-1px)}
+.control svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.control--cc{font:10px/1 Georgia,serif;letter-spacing:.02em;font-weight:bold}
+.control--cc[aria-pressed="false"]{opacity:.45}
+.reel-progress{position:absolute;left:0;right:0;bottom:0;height:1px;background:#a4845338;z-index:2}
+.reel-progress__fill{height:100%;width:0;background:#dfba7f9c;transition:width .75s ease}
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+@media(min-width:1000px){.cinema:not(:hover):not(:focus-within) .side-btn{opacity:.08}.cinema:not(:hover):not(:focus-within) .controls{opacity:.13}}
+@media(max-width:750px){.projector{width:98vw}.reel-edge{height:15px;background-size:29px 15px;background-image:radial-gradient(ellipse 8px 4px at 10px 50%,#0e0908 60%,transparent 64%),linear-gradient(#423024,#291b12)}.subtitle-space{height:58px;padding:4px 14px}.subtitle{font-size:clamp(13px,2.8vw,18px)}.gate-wrap{padding:4px}.side-btn{height:54px;width:30px;top:46%;opacity:.65}.side-btn--left{left:2px}.side-btn--right{right:2px}.side-btn svg{width:17px;height:28px}.controls{right:14px;bottom:max(10px,env(safe-area-inset-bottom));opacity:.64;gap:9px}}
+@media(max-height:560px){.projector{width:min(96vw,calc((100svh - 95px)*16 / 9))}.subtitle-space{height:44px}.reel-edge{height:15px}.controls{bottom:3px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.grain{animation:none}}
+</style></head><body>
+<main class="cinema" id="cinema" aria-label="The Child She Saved, an illustrated film story">
+  <button id="prevButton" class="side-btn side-btn--left" aria-label="Previous scene" title="Previous"><svg viewBox="0 0 28 42" fill="none" stroke="currentColor" aria-hidden="true"><path d="M21 3 6 21 21 39"/></svg></button>
+  <div class="projector" role="region" aria-label="Film projection">
+    <div class="reel-edge" aria-hidden="true"></div>
+    <div class="gate-wrap"><div id="filmGate" class="film-gate" aria-label="Swipe or scroll to change scene">
+      <div id="paneA" class="photo-layer"><img id="imageA" alt="" draggable="false"></div>
+      <div id="paneB" class="photo-layer"><img id="imageB" alt="" draggable="false"></div>
+      <div class="gate-vignette" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div><div class="splice" aria-hidden="true"></div>
+    </div></div>
+    <div class="subtitle-space"><p id="subtitle" class="subtitle" aria-live="off"></p></div>
+    <div class="reel-edge reel-edge--bottom" aria-hidden="true"></div>
+    <div class="reel-progress" aria-hidden="true"><div id="reelProgress" class="reel-progress__fill"></div></div>
+    <div class="reel-glow" aria-hidden="true"></div>
+  </div>
+  <button id="nextButton" class="side-btn side-btn--right" aria-label="Next scene" title="Next"><svg viewBox="0 0 28 42" fill="none" stroke="currentColor" aria-hidden="true"><path d="M7 3 22 21 7 39"/></svg></button>
+  <div class="controls"><button id="playButton" class="control" aria-label="Play film" aria-pressed="false" title="Play"></button><button id="captionButton" class="control control--cc" aria-label="Hide English subtitles" aria-pressed="true" title="Hide English subtitles">CC</button></div>
+  <div id="status" role="status" aria-live="polite" class="sr-only"></div>
+</main><script>window.__SCENES=[{"src":"images/frame_01.webp","caption":"“Huan Yi incense was no gift. He never wanted you to have a child.”","alt":"Two women face one another in a bare, sunlit palace chamber."},{"src":"images/frame_02.webp","caption":"She could not bear the truth.","alt":"A woman leans in anguish against the wall."},{"src":"images/frame_03.webp","caption":"Then she woke up—years earlier, in the prince’s residence.","alt":"Hua Fei wakes in her richly decorated bed."},{"src":"images/frame_04.webp","caption":"She was still pregnant.","alt":"Hua Fei realizes she is still carrying her child beside her maid."},{"src":"images/frame_05.webp","caption":"Duan Fei arrived with the medicine.","alt":"Duan Fei carries the medicine through a palace colonnade."},{"src":"images/frame_06.webp","caption":"The same bowl had cost her child in her last life.","alt":"Hua Fei and Duan Fei meet at a table with a golden medicine bowl."},{"src":"images/frame_07.webp","caption":"“I know you had no choice.”","alt":"Duan Fei raises the medicine bowl as Hua Fei listens."},{"src":"images/frame_08.webp","caption":"“I never wanted to hurt you. We’ll keep this secret.”","alt":"The two women speak privately across a table in a palace room."},{"src":"images/frame_09.webp","caption":"The Emperor had ordered it, fearing the Nian family.","alt":"The emperor hands Duan Fei a golden covered medicine bowl."},{"src":"images/frame_10.webp","caption":"After Duan Fei left, she poured the medicine into a flowerpot.","alt":"A hand pours the medicine into a blue and white flowerpot."},{"src":"images/frame_11.webp","caption":"By morning, the flowers had withered.","alt":"The same flowerpot stands in the courtyard with its plant withered."},{"src":"images/frame_12.webp","caption":"But her child was safe.","alt":"A palace physician checks Hua Fei, who rests in bed."},{"src":"images/frame_13.webp","caption":"Then came the day of birth.","alt":"Hua Fei is helped through childbirth by her attendants."},{"src":"images/frame_14.webp","caption":"This time, she held her child.","alt":"Hua Fei tenderly holds her sleeping newborn child."}];</script><script>
+(()=>{
+'use strict';
+const scenes=window.__SCENES;
+const gate=document.getElementById('filmGate');
+const panes=[document.getElementById('paneA'),document.getElementById('paneB')];
+const imgs=[document.getElementById('imageA'),document.getElementById('imageB')];
+const subtitle=document.getElementById('subtitle');
+const progress=document.getElementById('reelProgress');
+const cinema=document.getElementById('cinema');
+const play=document.getElementById('playButton');
+const cc=document.getElementById('captionButton');
+const prev=document.getElementById('prevButton');
+const next=document.getElementById('nextButton');
+const srStatus=document.getElementById('status');
+const playSvg='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.4 3.4 16.5 10 6.4 16.6Z"/></svg>';
+const pauseSvg='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.6 4v12M13.4 4v12"/></svg>';
+const transitionMs=670;
+const displayMs=6100;
+let current=0, desired=0, active=0, inFlight=false, playing=false, playTimer=null, lastWheel=0;
+const clamp=i=>Math.max(0,Math.min(scenes.length-1,i));
+
+function announce(){
+  subtitle.textContent=scenes[current].caption;
+  progress.style.width=(((current+1)/scenes.length)*100)+'%';
+  srStatus.textContent=`Scene ${current+1} of ${scenes.length}. ${scenes[current].caption}`;
+  prev.disabled=current===0 && desired===0;
+  next.disabled=current===scenes.length-1 && desired===scenes.length-1;
+}
+function paintPlay(){
+  play.innerHTML=playing?pauseSvg:playSvg;
+  play.title=playing?'Pause':'Play';
+  play.setAttribute('aria-label',playing?'Pause film':'Play film');
+  play.setAttribute('aria-pressed',String(playing));
+}
+function clearPlayTimer(){if(playTimer!==null){clearTimeout(playTimer);playTimer=null;}}
+function stop(){playing=false;clearPlayTimer();paintPlay();}
+function schedule(){
+  clearPlayTimer();
+  if(!playing || inFlight)return;
+  if(current===scenes.length-1){stop();return;}
+  playTimer=setTimeout(()=>{desired=clamp(current+1);process();},displayMs);
+}
+function preloadAround(){
+  for(const i of [current-1,current+1,desired]){
+    if(i>=0&&i<scenes.length){const preload=new Image();preload.src=scenes[i].src;}
+  }
+}
+function request(target){
+  desired=clamp(target);
+  clearPlayTimer();
+  process();
+}
+function step(delta){request(desired+delta);}
+async function process(){
+  if(inFlight || desired===current){if(!inFlight)schedule();return;}
+  inFlight=true;
+  const target=current+(desired>current?1:-1);
+  const direction=target>current?1:-1;
+  const nextActive=1-active;
+  const old=panes[active], incoming=panes[nextActive], image=imgs[nextActive];
+  try {
+    image.onload=null;image.onerror=null;
+    image.src=scenes[target].src;
+    image.alt=scenes[target].alt;
+    if(image.decode){await image.decode().catch(()=>{});}
+    incoming.classList.add('is-shown');
+    incoming.classList.remove('is-current');
+    incoming.style.transition='none';
+    old.style.transition='none';
+    incoming.style.transform=`translate3d(0,${direction*103}%,0)`;
+    old.style.transform='translate3d(0,0,0)';
+    subtitle.classList.add('is-quiet');
+    gate.classList.remove('is-rolling');
+    void incoming.offsetHeight;
+    gate.classList.add('is-rolling');
+    const ease=`transform ${transitionMs}ms cubic-bezier(.73,.03,.23,.98)`;
+    incoming.style.transition=ease;old.style.transition=ease;
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+    incoming.style.transform='translate3d(0,0,0)';
+    old.style.transform=`translate3d(0,${-direction*103}%,0)`;
+    await new Promise(resolve=>setTimeout(resolve,transitionMs+40));
+    old.classList.remove('is-shown','is-current');
+    old.style.transition='none';old.style.transform='translate3d(0,0,0)';
+    incoming.classList.add('is-current');
+    incoming.style.transition='none';
+    current=target;active=nextActive;
+    gate.classList.remove('is-rolling');
+    announce();
+    requestAnimationFrame(()=>subtitle.classList.remove('is-quiet'));
+    preloadAround();
+  }catch(error){
+    // Never lock navigation if an image fails to decode or the transition is interrupted.
+    console.warn('Film frame transition recovered:',error);
+    incoming.classList.add('is-shown','is-current');
+    old.classList.remove('is-shown','is-current');
+    incoming.style.transform='translate3d(0,0,0)';old.style.transform='translate3d(0,0,0)';
+    current=target;active=nextActive;
+    gate.classList.remove('is-rolling');
+    announce();subtitle.classList.remove('is-quiet');
+  }finally{
+    inFlight=false;
+    if(desired!==current){process();}else{schedule();}
+  }
+}
+prev.addEventListener('click',()=>step(-1));
+next.addEventListener('click',()=>step(1));
+play.addEventListener('click',()=>{
+  if(playing){stop();return;}
+  if(current===scenes.length-1)request(0);
+  playing=true;paintPlay();schedule();
+});
+cc.addEventListener('click',()=>{
+  const hidden=cinema.classList.toggle('no-captions');
+  cc.setAttribute('aria-pressed',String(!hidden));
+  cc.title=hidden?'Show English subtitles':'Hide English subtitles';
+  cc.setAttribute('aria-label',cc.title);
+});
+window.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||''))return;
+  if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();step(1);}
+  else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();step(-1);}
+  else if(e.key==='Home'){e.preventDefault();request(0);}
+  else if(e.key==='End'){e.preventDefault();request(scenes.length-1);}
+});
+window.addEventListener('wheel',e=>{
+  e.preventDefault();
+  const now=Date.now(),major=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX;
+  if(Math.abs(major)<12||now-lastWheel<550)return;
+  lastWheel=now;step(major>0?1:-1);
+},{passive:false});
+let downX=null,downY=null;
+gate.addEventListener('pointerdown',e=>{downX=e.clientX;downY=e.clientY;});
+gate.addEventListener('pointerup',e=>{
+  if(downX===null)return;
+  const dx=e.clientX-downX,dy=e.clientY-downY;downX=null;downY=null;
+  const movement=Math.abs(dx)>=Math.abs(dy)?dx:dy;
+  if(Math.abs(movement)>38)step(movement<0?1:-1);
+});
+gate.addEventListener('pointercancel',()=>{downX=null;downY=null;});
+imgs[0].src=scenes[0].src;imgs[0].alt=scenes[0].alt;
+panes[0].classList.add('is-shown','is-current');
+announce();paintPlay();preloadAround();
+// Stable read-only diagnostics for QA and troubleshooting in the browser.
+window.__filmState=()=>({current:current+1,desired:desired+1,total:scenes.length,transitioning:inFlight,playing});
+})();
+</script></body></html>
