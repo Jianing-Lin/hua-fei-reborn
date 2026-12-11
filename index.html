@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#100b09"><meta name="description" content="Hua Fei Reborn — a cinematic visual story."><title>Hua Fei Reborn · A Visual Story</title><style>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#100b09"><meta name="description" content="Hua Fei Reborn — a cinematic visual story."><title>华妃重生</title><style>
 :root{--coal:#100b09;--umber:#2b1a13;--brass:#9c7850;--caption:#e8d3ae;--light:#ddbd8e;--film-duration:800ms}
 *{box-sizing:border-box}
 html,body{height:100%;overflow:hidden;margin:0}
@@ -58,7 +58,7 @@ button:focus-visible{outline:2px solid #e9d2ad;outline-offset:4px}
 @media(max-height:560px){.projector{width:min(96vw,calc((100svh - 95px)*16 / 9))}.subtitle-space{height:44px}.reel-edge{height:15px}.controls{bottom:3px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.grain{animation:none}}
 
-/* 40-minute Empresses in the Palace instrumental collection, embedded from its uploader */
+/* Continuous soundtrack from a full album stream; no short preview loop */
 .soundtrack-trigger{font-size:18px;line-height:1}
 .soundtrack-panel{position:fixed;right:16px;bottom:68px;width:min(400px,calc(100vw - 32px));padding:13px;border:1px solid #aa8761a3;border-radius:12px;background:#170f0cf2;box-shadow:0 8px 35px #0009;z-index:30;color:#e8d3ae;display:none}
 .soundtrack-panel.is-open{display:block}
@@ -92,13 +92,13 @@ button:focus-visible{outline:2px solid #e9d2ad;outline-offset:4px}
     <div class="reel-glow" aria-hidden="true"></div>
   </div>
   <button id="nextButton" class="side-btn side-btn--right" aria-label="Next scene" title="Next"><svg viewBox="0 0 28 42" fill="none" stroke="currentColor" aria-hidden="true"><path d="M7 3 22 21 7 39"/></svg></button>
-  <div class="start-prompt" id="startPrompt"><button type="button" class="start-with-music" id="startWithMusic">▶ 开始放映 · 播放《甄嬛传》配乐</button><small>40分钟纯音乐 · 在本页播放 · 需要联网</small></div>
-  <div class="controls"><button id="soundtrackButton" class="control soundtrack-trigger" aria-label="Open original soundtrack" aria-expanded="false" aria-controls="soundtrackPanel" title="甄嬛传 · 40分钟纯音乐">♫</button><button id="playButton" class="control" aria-label="Play film" aria-pressed="false" title="Play"></button><button id="captionButton" class="control control--cc" aria-label="Hide English subtitles" aria-pressed="true" title="Hide English subtitles">CC</button></div>
+  <div class="start-prompt" id="startPrompt"><button type="button" class="start-with-music" id="startWithMusic">▶ 开始放映 · 播放《甄嬛传》配乐</button><small>完整版原声配乐 · 非试听 · 需要联网</small></div>
+  <div class="controls"><button id="soundtrackButton" class="control soundtrack-trigger" aria-label="Open original soundtrack" aria-expanded="false" aria-controls="soundtrackPanel" title="甄嬛传 · 完整版原声配乐">♫</button><button id="playButton" class="control" aria-label="Play film" aria-pressed="false" title="Play"></button><button id="captionButton" class="control control--cc" aria-label="Hide English subtitles" aria-pressed="true" title="Hide English subtitles">CC</button></div>
   <div id="status" role="status" aria-live="polite" class="sr-only"></div>
-</main><aside id="soundtrackPanel" class="soundtrack-panel" aria-label="甄嬛传 40分钟纯音乐">
-<div class="soundtrack-actions"><p>甄嬛传 · 长版纯音乐</p><button type="button" class="soundtrack-stop" id="soundtrackStop">■ 停止音乐</button></div>
-<iframe id="soundtrackEmbed" title="甄嬛传 40分钟纯音乐播放器" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen src="about:blank"></iframe>
-<small>音乐播放器已经直接放在本网页内。如果浏览器阻止自动播放声音，请点上方播放器里的 ▶ 一次即可。不循环短片段。</small>
+</main><aside id="soundtrackPanel" class="soundtrack-panel" aria-label="甄嬛传 · 完整版电视剧原声配乐">
+<div class="soundtrack-actions"><p>甄嬛传 · 完整版原声配乐（从《长夜孤枕》开始）</p><button type="button" class="soundtrack-stop" id="soundtrackStop">■ 停止音乐</button></div>
+<iframe id="soundtrackEmbed" title="甄嬛传原声大碟完整版，长夜孤枕起播" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" src="about:blank"></iframe>
+<small>完整原声专辑的连续音轨，不是试听片段。点击播放器中的 ▶ 开始播放；播放时可以收起面板，音乐继续。需要联网。</small>
 </aside><script>window.__SCENES=[{"src":"images/frame_01.webp","caption":"“Huan Yi incense was no gift. He never wanted you to have a child.”","alt":"Two women face one another in a bare, sunlit palace chamber."},{"src":"images/frame_02.webp","caption":"She could not bear the truth.","alt":"A woman leans in anguish against the wall."},{"src":"images/frame_03.webp","caption":"Then she woke up—years earlier, in the prince’s residence.","alt":"Hua Fei wakes in her richly decorated bed."},{"src":"images/frame_04.webp","caption":"She was still pregnant.","alt":"Hua Fei realizes she is still carrying her child beside her maid."},{"src":"images/frame_05.webp","caption":"Duan Fei arrived with the medicine.","alt":"Duan Fei carries the medicine through a palace colonnade."},{"src":"images/frame_06.webp","caption":"The same bowl had cost her child in her last life.","alt":"Hua Fei and Duan Fei meet at a table with a golden medicine bowl."},{"src":"images/frame_07.webp","caption":"“I know you had no choice.”","alt":"Duan Fei raises the medicine bowl as Hua Fei listens."},{"src":"images/frame_08.webp","caption":"“I never wanted to hurt you. We’ll keep this secret.”","alt":"The two women speak privately across a table in a palace room."},{"src":"images/frame_09.webp","caption":"The Emperor had ordered it, fearing the Nian family.","alt":"The emperor hands Duan Fei a golden covered medicine bowl."},{"src":"images/frame_10.webp","caption":"After Duan Fei left, she poured the medicine into a flowerpot.","alt":"A hand pours the medicine into a blue and white flowerpot."},{"src":"images/frame_11.webp","caption":"By morning, the flowers had withered.","alt":"The same flowerpot stands in the courtyard with its plant withered."},{"src":"images/frame_12.webp","caption":"But her child was safe.","alt":"A palace physician checks Hua Fei, who rests in bed."},{"src":"images/frame_13.webp","caption":"Then came the day of birth.","alt":"Hua Fei is helped through childbirth by her attendants."},{"src":"images/frame_14.webp","caption":"This time, she held her child.","alt":"Hua Fei tenderly holds her sleeping newborn child."}];</script><script>
 (()=>{
 'use strict';
@@ -240,14 +240,14 @@ gate.addEventListener('pointerup',e=>{
 });
 gate.addEventListener('pointercancel',()=>{downX=null;downY=null;});
 
-// Play the long instrumental performance inside this page after one user gesture.
+// Full-length published soundtrack player (streamed, not extracted or re-hosted).
 const soundtrackButton=document.getElementById('soundtrackButton');
 const soundtrackPanel=document.getElementById('soundtrackPanel');
 const soundtrackEmbed=document.getElementById('soundtrackEmbed');
 const soundtrackStop=document.getElementById('soundtrackStop');
 const startPrompt=document.getElementById('startPrompt');
 const startWithMusic=document.getElementById('startWithMusic');
-const soundtrackSrc='https://player.bilibili.com/player.html?bvid=BV1dq4y1q7J5&autoplay=1&danmaku=0';
+const soundtrackSrc='https://www.youtube-nocookie.com/embed/ASa0QQnvgxU?start=1224&autoplay=1&playsinline=1&rel=0';
 let soundtrackStarted=false;
 function soundtrackStart(){
  if(!soundtrackStarted){
@@ -256,22 +256,29 @@ function soundtrackStart(){
  }
  soundtrackPanel.classList.add('is-open');
  soundtrackButton.setAttribute('aria-expanded','true');
- soundtrackButton.title='暂停或收起配乐';
+ soundtrackButton.setAttribute('aria-label','Hide soundtrack player');
+ soundtrackButton.title='收起播放器（音乐继续）';
  startPrompt.style.display='none';
+}
+function soundtrackHide(){
+ soundtrackPanel.classList.remove('is-open');
+ soundtrackButton.setAttribute('aria-expanded','false');
+ soundtrackButton.setAttribute('aria-label','Show soundtrack player');
+ soundtrackButton.title='展开音乐播放器';
 }
 function soundtrackEnd(){
  soundtrackEmbed.src='about:blank';
  soundtrackStarted=false;
- soundtrackPanel.classList.remove('is-open');
- soundtrackButton.setAttribute('aria-expanded','false');
- soundtrackButton.title='开启配乐';
+ soundtrackHide();
+ soundtrackButton.title='播放甄嬛传完整版配乐';
 }
 startWithMusic.addEventListener('click',()=>{
  soundtrackStart();
  if(!playing)play.click();
 });
 soundtrackButton.addEventListener('click',()=>{
- if(soundtrackStarted){soundtrackEnd();}else{soundtrackStart();}
+ if(soundtrackPanel.classList.contains('is-open'))soundtrackHide();
+ else soundtrackStart();
 });
 soundtrackStop.addEventListener('click',soundtrackEnd);
 imgs[0].src=scenes[0].src;imgs[0].alt=scenes[0].alt;
